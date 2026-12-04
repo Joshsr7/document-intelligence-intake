@@ -1,0 +1,10 @@
+CLIENT INTAKE FORM
+Synthetic test data. Not a real person.
+
+Client Name: Daniel Okafor
+Date of Incident: 03/14/2026
+Incident Location: Palm Ridge Blvd and 4th Street, Palm Ridge, FL
+Reported Injury: neck strain
+Other Driver: Kevin Marsh
+Insurance Company: Harborline Mutual
+Claim Number: HM48213
