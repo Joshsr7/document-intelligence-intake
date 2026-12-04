@@ -1,0 +1,5 @@
+{
+  "s.rivera": {"name": "Sam Rivera", "role": "intake_staff", "matters": ["MAT001", "MAT002", "MAT003"]},
+  "j.park": {"name": "Jordan Park", "role": "intake_staff", "matters": ["MAT001"]},
+  "a.chen": {"name": "Alex Chen", "role": "attorney", "matters": ["MAT001", "MAT002", "MAT003"]}
+}
