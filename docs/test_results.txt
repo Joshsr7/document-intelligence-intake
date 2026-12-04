@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+rootdir: .
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 36 items
+
+tests/test_pipeline.py::test_fr01_fr02_bundle_registers_every_document_with_id_source_date PASSED [  2%]
+tests/test_pipeline.py::test_fr03_documents_are_classified_by_type PASSED [  5%]
+tests/test_pipeline.py::test_fr01_non_text_files_are_rejected_not_ingested PASSED [  8%]
+tests/test_pipeline.py::test_exact_copy_and_unreadable_files_are_registered_but_not_extracted PASSED [ 11%]
+tests/test_pipeline.py::test_dates_in_every_supported_format_normalize_the_same[2026-03-14] PASSED [ 13%]
+tests/test_pipeline.py::test_dates_in_every_supported_format_normalize_the_same[03/14/2026] PASSED [ 16%]
+tests/test_pipeline.py::test_dates_in_every_supported_format_normalize_the_same[3/14/2026] PASSED [ 19%]
+tests/test_pipeline.py::test_dates_in_every_supported_format_normalize_the_same[March 14, 2026] PASSED [ 22%]
+tests/test_pipeline.py::test_dates_in_every_supported_format_normalize_the_same[March 14 2026] PASSED [ 25%]
+tests/test_pipeline.py::test_fr04_every_fact_starts_as_candidate PASSED  [ 27%]
+tests/test_pipeline.py::test_fr05_every_fact_resolves_to_the_exact_source_line PASSED [ 30%]
+tests/test_pipeline.py::test_fr05_multi_page_document_keeps_the_right_page PASSED [ 33%]
+tests/test_pipeline.py::test_fr06_conflicts_link_both_documents_and_high_risk_fields_are_marked PASSED [ 36%]
+tests/test_pipeline.py::test_fr06_missing_facts_become_open_questions_with_no_invented_value PASSED [ 38%]
+tests/test_pipeline.py::test_fr06_repeated_values_are_grouped_once PASSED [ 41%]
+tests/test_pipeline.py::test_low_confidence_narrative_fact_is_flagged PASSED [ 44%]
+tests/test_pipeline.py::test_fr07_approval_records_reviewer_and_time PASSED [ 47%]
+tests/test_pipeline.py::test_fr07_approving_one_side_of_a_conflict_is_blocked PASSED [ 50%]
+tests/test_pipeline.py::test_fr07_resolving_a_conflict_needs_a_note_and_rejects_the_other_side PASSED [ 52%]
+tests/test_pipeline.py::test_fr07_correction_requires_a_note_and_keeps_the_old_value PASSED [ 55%]
+tests/test_pipeline.py::test_fr07_rejected_facts_are_excluded_from_the_report PASSED [ 58%]
+tests/test_pipeline.py::test_fr08_report_has_every_required_section PASSED [ 61%]
+tests/test_pipeline.py::test_fr09_open_high_risk_conflict_blocks_ready PASSED [ 63%]
+tests/test_pipeline.py::test_fr09_clean_matter_reaches_ready_and_attorney_decides PASSED [ 66%]
+tests/test_pipeline.py::test_attorney_cannot_decide_before_ready PASSED  [ 69%]
+tests/test_pipeline.py::test_nfr07_only_staff_mark_ready_and_only_attorneys_decide PASSED [ 72%]
+tests/test_pipeline.py::test_fr09_legal_questions_are_routed_to_the_attorney PASSED [ 75%]
+tests/test_pipeline.py::test_factual_questions_use_approved_facts_only PASSED [ 77%]
+tests/test_pipeline.py::test_validator_catches_an_unapproved_fact_in_the_report PASSED [ 80%]
+tests/test_pipeline.py::test_validator_catches_legal_conclusion_language PASSED [ 83%]
+tests/test_pipeline.py::test_validator_catches_a_source_that_does_not_resolve PASSED [ 86%]
+tests/test_pipeline.py::test_nfr03_unassigned_and_unknown_users_are_denied_and_logged PASSED [ 88%]
+tests/test_pipeline.py::test_nfr04_every_action_is_logged_and_the_chain_verifies PASSED [ 91%]
+tests/test_pipeline.py::test_nfr04_editing_the_audit_log_is_detected PASSED [ 94%]
+tests/test_pipeline.py::test_nfr01_bundle_is_processed_well_under_60_seconds PASSED [ 97%]
+tests/test_pipeline.py::test_a_matter_cannot_be_ingested_twice PASSED    [100%]
+
+============================== 36 passed in 0.14s ==============================

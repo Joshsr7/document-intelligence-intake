@@ -1,0 +1,29 @@
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#ffffff','primaryBorderColor':'#000000','primaryTextColor':'#000000','lineColor':'#000000','secondaryColor':'#ffffff','tertiaryColor':'#ffffff','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff','fontFamily':'Arial'}}}%%
+flowchart TB
+    S([Intake staff]) --> CLI
+    A([Attorney]) --> CLI
+    subgraph PL[Presentation layer]
+        CLI[Command line interface]
+    end
+    subgraph AL[Application layer. Every call passes Access Control and is written to the Audit Log]
+        direction TB
+        AC[Access Control<br/>role and matter check]
+        IN[Intake Service<br/>register, classify, catch duplicate<br/>and unreadable files]
+        EX[Extraction Service<br/>rule based, source linked<br/>candidate facts]
+        CF[Comparison and Flagging<br/>missing, duplicate, conflict,<br/>low confidence]
+        RV[Review Service<br/>staff approve, correct, reject,<br/>resolve, escalate]
+        RA[Report Assembly<br/>approved facts only]
+        VG{Readiness gate<br/>and report validator}
+        AT{Attorney<br/>decision gate}
+        LG[Legal question guard<br/>routes to attorney]
+        AC --> IN --> EX --> CF --> RV --> RA --> VG --> AT
+        AC --> LG
+    end
+    subgraph IL[Information layer]
+        direction LR
+        MS[(Matter store<br/>documents, facts, flags, decisions)]
+        AU[(Audit log<br/>append only hash chain)]
+        CFG[(Config<br/>users, roles, rules)]
+    end
+    CLI --> AC
+    AL --> IL

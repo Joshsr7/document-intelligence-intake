@@ -1,0 +1,10 @@
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#ffffff','primaryBorderColor':'#000000','primaryTextColor':'#000000','lineColor':'#000000','secondaryColor':'#ffffff','tertiaryColor':'#ffffff','clusterBkg':'#ffffff','clusterBorder':'#000000','edgeLabelBackground':'#ffffff','fontFamily':'Arial'}}}%%
+flowchart TB
+    A[Client, court, insurer, and clinic<br/>send documents by email, portal, fax] --> C[Staff open and read every document]
+    C --> D[Staff retype facts into intake notes<br/>PAIN: no source link per fact]
+    D --> E{Staff notice a gap<br/>or a disagreement?<br/>PAIN: depends on memory}
+    E -- noticed --> F[Staff call the client or sender<br/>and track it by hand]
+    F --> D
+    E -- missed --> G[Staff write the matter intake report]
+    G --> H[Attorney reviews the report]
+    H -- missing or wrong facts<br/>PAIN: rework --> F

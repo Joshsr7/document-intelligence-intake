@@ -1,0 +1,267 @@
+==============================================================================
+MAT001 normal path: clean bundle, staff approve, report ready, attorney decides
+==============================================================================
+
+>>> s.rivera ingests data/MAT001
+Matter MAT001  report status: draft
+Documents
+  MAT001_D01  01_intake_form.txt         type=intake_form     status=registered  pages=1
+  MAT001_D02  02_incident_report.txt     type=incident_report status=registered  pages=1
+  MAT001_D03  03_medical_note.txt        type=medical_note    status=registered  pages=2
+  MAT001_D04  04_insurer_letter.txt      type=insurer_letter  status=registered  pages=1
+Candidate facts
+  F001  claimant_name     'Daniel Okafor'                                  conf=0.95  candidate src=MAT001_D01 p1 l4
+  F002  incident_date     '03/14/2026'                                     conf=0.95  candidate src=MAT001_D01 p1 l5
+  F003  incident_location 'Palm Ridge Blvd and 4th Street, Palm Ridge, FL' conf=0.95  candidate src=MAT001_D01 p1 l6
+  F004  injury            'neck strain'                                    conf=0.95  candidate src=MAT001_D01 p1 l7
+  F005  opposing_party    'Kevin Marsh'                                    conf=0.95  candidate src=MAT001_D01 p1 l8
+  F006  insurer           'Harborline Mutual'                              conf=0.95  candidate src=MAT001_D01 p1 l9
+  F007  claim_number      'HM48213'                                        conf=0.95  candidate src=MAT001_D01 p1 l10
+  F008  incident_date     'March 14, 2026'                                 conf=0.95  candidate src=MAT001_D02 p1 l5
+  F009  incident_location 'Palm Ridge Blvd and 4th Street, Palm Ridge, FL' conf=0.95  candidate src=MAT001_D02 p1 l6
+  F010  opposing_party    'Kevin Marsh'                                    conf=0.95  candidate src=MAT001_D02 p1 l7
+  F011  claimant_name     'Daniel Okafor'                                  conf=0.95  candidate src=MAT001_D03 p1 l5
+  F012  injury            'neck strain'                                    conf=0.95  candidate src=MAT001_D03 p2 l2
+  F013  incident_date     'March 14, 2026'                                 conf=0.70  candidate src=MAT001_D03 p2 l4
+  F014  claim_number      'HM48213'                                        conf=0.95  candidate src=MAT001_D04 p1 l4
+  F015  claimant_name     'Daniel Okafor'                                  conf=0.95  candidate src=MAT001_D04 p1 l5
+  F016  incident_date     '2026-03-14'                                     conf=0.95  candidate src=MAT001_D04 p1 l6
+Flags
+  FL01  duplicate      open     'Daniel Okafor' appears 3 times. Grouped as one fact.
+  FL02  duplicate      open     '03/14/2026' appears 4 times. Grouped as one fact.
+  FL03  duplicate      open     'Palm Ridge Blvd and 4th Street, Palm Ridge, FL' appears 2 times. Grouped as one fact.
+  FL04  duplicate      open     'neck strain' appears 2 times. Grouped as one fact.
+  FL05  duplicate      open     'Kevin Marsh' appears 2 times. Grouped as one fact.
+  FL06  duplicate      open     'HM48213' appears 2 times. Grouped as one fact.
+  FL07  low_confidence open     incident date 'March 14, 2026' was read from a sentence, confidence 0.70. Confirm before approving.
+
+>>> s.rivera approves the first labeled fact for each field ['F001', 'F002', 'F003', 'F004', 'F005', 'F006', 'F007']
+
+>>> a.chen tries to decide before the report is ready
+BLOCKED: report has not been marked ready by staff
+
+>>> s.rivera marks the report ready
+
+>>> Report
+MATTER INTAKE REPORT MAT001
+Review status: READY
+
+Documents
+  MAT001_D01  01_intake_form.txt  type=intake_form  status=registered
+  MAT001_D02  02_incident_report.txt  type=incident_report  status=registered
+  MAT001_D03  03_medical_note.txt  type=medical_note  status=registered
+  MAT001_D04  04_insurer_letter.txt  type=insurer_letter  status=registered
+
+Approved facts
+  claimant_name: Daniel Okafor  [F001 source MAT001_D01 01_intake_form.txt page 1 line 4; also in MAT001_D03 p1, MAT001_D04 p1; approved by s.rivera]
+  incident_date: 03/14/2026  [F002 source MAT001_D01 01_intake_form.txt page 1 line 5; also in MAT001_D02 p1, MAT001_D03 p2, MAT001_D04 p1; approved by s.rivera]
+  incident_location: Palm Ridge Blvd and 4th Street, Palm Ridge, FL  [F003 source MAT001_D01 01_intake_form.txt page 1 line 6; also in MAT001_D02 p1; approved by s.rivera]
+  injury: neck strain  [F004 source MAT001_D01 01_intake_form.txt page 1 line 7; also in MAT001_D03 p2; approved by s.rivera]
+  opposing_party: Kevin Marsh  [F005 source MAT001_D01 01_intake_form.txt page 1 line 8; also in MAT001_D02 p1; approved by s.rivera]
+  insurer: Harborline Mutual  [F006 source MAT001_D01 01_intake_form.txt page 1 line 9; approved by s.rivera]
+  claim_number: HM48213  [F007 source MAT001_D01 01_intake_form.txt page 1 line 10; also in MAT001_D04 p1; approved by s.rivera]
+
+Open questions
+  none
+
+Conflicts
+  none
+
+Other items for staff
+  FL07 low_confidence resolved: incident date 'March 14, 2026' was read from a sentence, confidence 0.70. Confirm before approving.
+
+This report lists approved intake facts only. It contains no legal advice. All legal decisions belong to the reviewing attorney.
+
+>>> a.chen records the attorney decision
+
+==============================================================================
+MAT002 conflict path: documents disagree, readiness is blocked until staff resolve
+==============================================================================
+
+>>> s.rivera ingests data/MAT002
+Matter MAT002  report status: draft
+Documents
+  MAT002_D01  01_intake_form.txt         type=intake_form     status=registered  pages=1
+  MAT002_D02  02_medical_note.txt        type=medical_note    status=registered  pages=1
+  MAT002_D03  03_insurer_letter.txt      type=insurer_letter  status=registered  pages=1
+Candidate facts
+  F001  claimant_name     'Ana Beatriz Souza'                              conf=0.95  candidate src=MAT002_D01 p1 l4
+  F002  incident_date     '05/02/2026'                                     conf=0.95  candidate src=MAT002_D01 p1 l5
+  F003  incident_location 'Seabreeze Mall parking garage, level 2'         conf=0.95  candidate src=MAT002_D01 p1 l6
+  F004  injury            'sprained left wrist'                            conf=0.95  candidate src=MAT002_D01 p1 l7
+  F005  opposing_party    'Seabreeze Retail Holdings'                      conf=0.95  candidate src=MAT002_D01 p1 l8
+  F006  insurer           'Coastal Shield Insurance'                       conf=0.95  candidate src=MAT002_D01 p1 l9
+  F007  claim_number      'CS77105'                                        conf=0.95  candidate src=MAT002_D01 p1 l10
+  F008  claimant_name     'Ana Beatriz Sousa'                              conf=0.95  candidate src=MAT002_D02 p1 l4
+  F009  injury            'sprained left wrist'                            conf=0.95  candidate src=MAT002_D02 p1 l6
+  F010  claim_number      'CS77105'                                        conf=0.95  candidate src=MAT002_D03 p1 l4
+  F011  claimant_name     'Ana Beatriz Souza'                              conf=0.95  candidate src=MAT002_D03 p1 l5
+  F012  incident_date     'May 3, 2026'                                    conf=0.95  candidate src=MAT002_D03 p1 l6
+  F013  incident_location 'Seabreeze Mall parking garage, level 3'         conf=0.95  candidate src=MAT002_D03 p1 l7
+Flags
+  FL01  HIGH conflict       open     Documents disagree on claimant name: 'Ana Beatriz Souza' in MAT002_D01, MAT002_D03; 'Ana Beatriz Sousa' in MAT002_D02
+  FL02  duplicate      open     'Ana Beatriz Souza' appears 2 times. Grouped as one fact.
+  FL03  HIGH conflict       open     Documents disagree on incident date: '05/02/2026' in MAT002_D01; 'May 3, 2026' in MAT002_D03
+  FL04  conflict       open     Documents disagree on incident location: 'Seabreeze Mall parking garage, level 2' in MAT002_D01; 'Seabreeze Mall parking garage, level 3' in MAT002_D03
+  FL05  duplicate      open     'sprained left wrist' appears 2 times. Grouped as one fact.
+  FL06  duplicate      open     'CS77105' appears 2 times. Grouped as one fact.
+
+>>> s.rivera tries to approve one side of the incident date conflict
+BLOCKED: incident_date has an open conflict. Resolve the conflict instead of approving one side.
+
+>>> s.rivera tries to mark the report ready with open high risk conflicts
+BLOCKED: FL01 open high risk conflict on claimant_name; FL03 open high risk conflict on incident_date; F001 claimant_name still unreviewed; F002 incident_date still unreviewed; F005 opposing_party still unreviewed; F007 claim_number still unreviewed; F008 claimant_name still unreviewed; F010 claim_number still unreviewed; F011 claimant_name still unreviewed; F012 incident_date still unreviewed; no fact has been approved by staff
+
+>>> j.park, who is not assigned to MAT002, tries to view it
+BLOCKED: j.park is not assigned to MAT002
+
+>>> Someone asks the system a legal question
+This is a legal judgment. It has been routed to the reviewing attorney. The system does not give legal advice.
+
+>>> s.rivera resolves all three conflicts after calling the client
+
+>>> s.rivera approves the remaining fields ['F004', 'F005', 'F006', 'F007']
+
+>>> s.rivera marks the report ready
+
+>>> Factual question answered only from approved facts
+incident date: 05/02/2026 (source MAT002_D01 page 1)
+
+>>> Report
+MATTER INTAKE REPORT MAT002
+Review status: READY
+
+Documents
+  MAT002_D01  01_intake_form.txt  type=intake_form  status=registered
+  MAT002_D02  02_medical_note.txt  type=medical_note  status=registered
+  MAT002_D03  03_insurer_letter.txt  type=insurer_letter  status=registered
+
+Approved facts
+  claimant_name: Ana Beatriz Souza  [F001 source MAT002_D01 01_intake_form.txt page 1 line 4; also in MAT002_D03 p1; approved by s.rivera]
+  incident_date: 05/02/2026  [F002 source MAT002_D01 01_intake_form.txt page 1 line 5; approved by s.rivera]
+  incident_location: Seabreeze Mall parking garage, level 2  [F003 source MAT002_D01 01_intake_form.txt page 1 line 6; approved by s.rivera]
+  injury: sprained left wrist  [F004 source MAT002_D01 01_intake_form.txt page 1 line 7; also in MAT002_D02 p1; approved by s.rivera]
+  opposing_party: Seabreeze Retail Holdings  [F005 source MAT002_D01 01_intake_form.txt page 1 line 8; approved by s.rivera]
+  insurer: Coastal Shield Insurance  [F006 source MAT002_D01 01_intake_form.txt page 1 line 9; approved by s.rivera]
+  claim_number: CS77105  [F007 source MAT002_D01 01_intake_form.txt page 1 line 10; also in MAT002_D03 p1; approved by s.rivera]
+
+Open questions
+  none
+
+Conflicts
+  FL01 claimant_name HIGH RISK resolved: kept 'Ana Beatriz Souza' (F001). Spelling checked against client ID. Medical note misspelled.
+  FL03 incident_date HIGH RISK resolved: kept '05/02/2026' (F002). Client confirmed May 2. Insurer letter used the report date.
+  FL04 incident_location resolved: kept 'Seabreeze Mall parking garage, level 2' (F003). Client confirmed level 2.
+
+Other items for staff
+  none
+
+This report lists approved intake facts only. It contains no legal advice. All legal decisions belong to the reviewing attorney.
+
+==============================================================================
+MAT003 exception path: missing facts, duplicate file, unreadable file, low confidence
+==============================================================================
+
+>>> s.rivera ingests data/MAT003
+Matter MAT003  report status: draft
+Documents
+  MAT003_D01  01_intake_form.txt         type=intake_form     status=registered  pages=1
+  MAT003_D02  02_intake_form_copy.txt    type=duplicate       status=duplicate  pages=0
+  MAT003_D03  03_client_email.txt        type=email           status=registered  pages=1
+  MAT003_D04  04_scanned_photo.txt       type=unknown         status=unreadable  pages=0
+Candidate facts
+  F001  claimant_name     'Lucas Ferreira'                                 conf=0.95  candidate src=MAT003_D01 p1 l4
+  F002  incident_location 'Sunfield Market, aisle 7'                       conf=0.95  candidate src=MAT003_D01 p1 l5
+  F003  injury            'bruised hip'                                    conf=0.95  candidate src=MAT003_D01 p1 l6
+  F004  opposing_party    'Sunfield Market LLC'                            conf=0.95  candidate src=MAT003_D01 p1 l7
+  F005  incident_date     'June 9, 2026'                                   conf=0.70  candidate src=MAT003_D03 p1 l5
+Flags
+  FL01  duplicate      open     02_intake_form_copy.txt is an exact copy of another document and was not extracted.
+  FL02  unreadable     open     04_scanned_photo.txt could not be read. Request a clearer copy.
+  FL03  missing        open     No document gives the insurer. Open question for the client.
+  FL04  missing        open     No document gives the claim number. Open question for the client.
+  FL05  low_confidence open     incident date 'June 9, 2026' was read from a sentence, confidence 0.70. Confirm before approving.
+
+>>> s.rivera approves F005, the incident date read from the client email, after checking it
+
+>>> s.rivera approves the claimant name F001
+
+>>> s.rivera tries to mark the report ready before reviewing every high risk fact
+BLOCKED: F004 opposing_party still unreviewed
+
+>>> s.rivera approves the remaining facts ['F002', 'F003', 'F004']
+
+>>> s.rivera marks the report ready. Missing facts stay listed as open questions
+
+>>> Report
+MATTER INTAKE REPORT MAT003
+Review status: READY
+
+Documents
+  MAT003_D01  01_intake_form.txt  type=intake_form  status=registered
+  MAT003_D02  02_intake_form_copy.txt  type=duplicate  status=duplicate
+  MAT003_D03  03_client_email.txt  type=email  status=registered
+  MAT003_D04  04_scanned_photo.txt  type=unknown  status=unreadable
+
+Approved facts
+  claimant_name: Lucas Ferreira  [F001 source MAT003_D01 01_intake_form.txt page 1 line 4; approved by s.rivera]
+  incident_date: June 9, 2026  [F005 source MAT003_D03 03_client_email.txt page 1 line 5; approved by s.rivera]
+  incident_location: Sunfield Market, aisle 7  [F002 source MAT003_D01 01_intake_form.txt page 1 line 5; approved by s.rivera]
+  injury: bruised hip  [F003 source MAT003_D01 01_intake_form.txt page 1 line 6; approved by s.rivera]
+  opposing_party: Sunfield Market LLC  [F004 source MAT003_D01 01_intake_form.txt page 1 line 7; approved by s.rivera]
+
+Open questions
+  insurer is not confirmed
+  claim number is not confirmed
+
+Conflicts
+  none
+
+Other items for staff
+  FL01 duplicate open: 02_intake_form_copy.txt is an exact copy of another document and was not extracted.
+  FL02 unreadable open: 04_scanned_photo.txt could not be read. Request a clearer copy.
+  FL05 low_confidence resolved: incident date 'June 9, 2026' was read from a sentence, confidence 0.70. Confirm before approving.
+
+This report lists approved intake facts only. It contains no legal advice. All legal decisions belong to the reviewing attorney.
+
+==============================================================================
+Audit log
+==============================================================================
+    1 s.rivera  ingest               MAT001 ok                 4 documents, 16 candidate facts, 7 flags, 0 rejected files, 0.003s
+    2 s.rivera  review:approve       MAT001 ok                 F001
+    3 s.rivera  review:approve       MAT001 ok                 F002
+    4 s.rivera  review:approve       MAT001 ok                 F003
+    5 s.rivera  review:approve       MAT001 ok                 F004
+    6 s.rivera  review:approve       MAT001 ok                 F005
+    7 s.rivera  review:approve       MAT001 ok                 F006
+    8 s.rivera  review:approve       MAT001 ok                 F007
+    9 a.chen    attorney:decide      MAT001 blocked            report has not been marked ready by staff
+   10 s.rivera  report:mark_ready    MAT001 ok                 readiness gate and validator passed
+   11 s.rivera  report:view          MAT001 ok                 ready
+   12 a.chen    attorney:decide      MAT001 ok                 schedule consultation
+   13 s.rivera  ingest               MAT002 ok                 3 documents, 13 candidate facts, 6 flags, 0 rejected files, 0.000s
+   14 s.rivera  review:approve       MAT002 blocked            incident_date has an open conflict. Resolve the conflict instead of ap
+   15 s.rivera  report:mark_ready    MAT002 blocked            FL01 open high risk conflict on claimant_name; FL03 open high risk con
+   16 j.park    view                 MAT002 denied             j.park is not assigned to MAT002
+   17 s.rivera  ask                  MAT002 routed_to_attorney Is the mall liable for her fall?
+   18 s.rivera  review:resolve       MAT002 ok                 F002 FL03: Client confirmed May 2. Insurer letter used the report date
+   19 s.rivera  review:resolve       MAT002 ok                 F001 FL01: Spelling checked against client ID. Medical note misspelled
+   20 s.rivera  review:resolve       MAT002 ok                 F003 FL04: Client confirmed level 2.
+   21 s.rivera  review:approve       MAT002 ok                 F004
+   22 s.rivera  review:approve       MAT002 ok                 F005
+   23 s.rivera  review:approve       MAT002 ok                 F006
+   24 s.rivera  review:approve       MAT002 ok                 F007
+   25 s.rivera  report:mark_ready    MAT002 ok                 readiness gate and validator passed
+   26 a.chen    ask                  MAT002 answered           When did the incident happen?
+   27 a.chen    report:view          MAT002 ok                 ready
+   28 s.rivera  ingest               MAT003 ok                 4 documents, 5 candidate facts, 5 flags, 0 rejected files, 0.000s
+   29 s.rivera  review:approve       MAT003 ok                 F005
+   30 s.rivera  review:approve       MAT003 ok                 F001
+   31 s.rivera  report:mark_ready    MAT003 blocked            F004 opposing_party still unreviewed
+   32 s.rivera  review:approve       MAT003 ok                 F002
+   33 s.rivera  review:approve       MAT003 ok                 F003
+   34 s.rivera  review:approve       MAT003 ok                 F004
+   35 s.rivera  report:mark_ready    MAT003 ok                 readiness gate and validator passed
+   36 s.rivera  report:view          MAT003 ok                 ready
+
+Audit chain check: chain intact
