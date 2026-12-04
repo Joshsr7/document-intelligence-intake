@@ -1,0 +1,8 @@
+HARBORLINE MUTUAL INSURANCE
+Synthetic test data.
+
+Claim Number: HM48213
+Claimant: Daniel Okafor
+Date of Loss: 2026-03-14
+
+Dear Mr. Okafor, we have opened a claim file for the loss listed above.

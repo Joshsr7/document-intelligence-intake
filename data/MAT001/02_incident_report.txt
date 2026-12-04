@@ -1,0 +1,9 @@
+INCIDENT REPORT
+Synthetic test data.
+
+Report No: PR20260311
+Date of Incident: March 14, 2026
+Location: Palm Ridge Blvd and 4th Street, Palm Ridge, FL
+Other Driver: Kevin Marsh
+
+Narrative: Vehicle 2 struck vehicle 1 from behind while vehicle 1 was stopped at the light.

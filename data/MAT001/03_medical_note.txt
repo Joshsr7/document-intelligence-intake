@@ -1,0 +1,10 @@
+--- page 1 ---
+PALM RIDGE URGENT CARE
+Synthetic test data.
+
+Patient: Daniel Okafor
+Visit Date: 03/15/2026
+--- page 2 ---
+Diagnosis: neck strain
+Plan: rest, ice, follow up in two weeks.
+The patient reports he was injured in a car accident on March 14, 2026.
