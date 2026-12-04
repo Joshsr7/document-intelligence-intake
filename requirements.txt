@@ -1,0 +1,2 @@
+pytest>=7.0
+matplotlib>=3.7  # only for docs/make_figures.py
