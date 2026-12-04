@@ -1,0 +1,7 @@
+CLIENT INTAKE FORM
+Synthetic test data. Not a real person.
+
+Client Name: Lucas Ferreira
+Incident Location: Sunfield Market, aisle 7
+Reported Injury: bruised hip
+Property Owner: Sunfield Market LLC
