@@ -1,0 +1,9 @@
+COASTAL SHIELD INSURANCE
+Synthetic test data.
+
+Claim Number: CS77105
+Claimant: Ana Beatriz Souza
+Date of Loss: May 3, 2026
+Location of Incident: Seabreeze Mall parking garage, level 3
+
+Dear Ms. Souza, we acknowledge your claim.

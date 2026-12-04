@@ -1,0 +1,6 @@
+SEABREEZE MEDICAL GROUP
+Synthetic test data.
+
+Patient: Ana Beatriz Sousa
+Visit Date: 05/03/2026
+Diagnosis: sprained left wrist
